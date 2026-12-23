@@ -92,14 +92,25 @@ class BackupManager(private val context: Context) {
         // Checked on the raw JSON, since a parsed file without this field would get the default value
         val backup = try {
             val json = stream.bufferedReader().use { JsonParser.parseReader(it) }.asJsonObject
-            if (json.get("format")?.asString != FORMAT) throw IOException("Not a backup")
-            gson.fromJson(json, BackupFile::class.java)
+            when (json.get("format")?.asString) {
+                FORMAT -> gson.fromJson(json, BackupFile::class.java)
+                OLD_FORMAT -> fromOldName(gson.fromJson(json, BackupFile::class.java))
+                else -> throw IOException("Not a backup")
+            }
         } catch (e: Exception) {
             throw IOException("That isn't a Trellis backup")
         }
         if (backup.version > VERSION) throw IOException("That backup is from a newer version of Trellis")
         backup
     }
+
+    /** Backups under another name differ only in the names they go by. */
+    private fun fromOldName(backup: BackupFile) = backup.copy(
+        format = FORMAT,
+        settings = backup.settings.mapKeys { (name, _) ->
+            if (name.startsWith(OLD_PREFIX)) PREFIX + name.removePrefix(OLD_PREFIX) else name
+        }
+    )
 
     /** Adds to what is already here; items with the same id are replaced. */
     suspend fun restore(backup: BackupFile): Summary = withContext(Dispatchers.IO) {
@@ -159,6 +170,9 @@ class BackupManager(private val context: Context) {
 
     private companion object {
         const val FORMAT = "trellis-backup"
+        const val PREFIX = "trellis_"
+        const val OLD_FORMAT = "other-backup"
+        const val OLD_PREFIX = "other_"
         const val VERSION = 2
         val SAFE_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*$")
         val WEB_ADDRESS = Regex("^https?://", RegexOption.IGNORE_CASE)

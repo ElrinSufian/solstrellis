@@ -1,5 +1,6 @@
 package dev.sufian.trellis.data.backup
 
+import android.content.Context
 import android.net.Uri
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -128,6 +129,30 @@ class BackupManagerTest {
         ShieldSites.setOff(context, "backup-test.example", false)
         CustomTabLauncher.forgetApp(context, APP_ID)
         AppProfiles.setKeepsOwnLogin(context, APP_ID, false)
+    }
+
+    @Test
+    fun readsABackupUnderAnotherName() = runBlocking {
+        val prefs = context.getSharedPreferences("trellis_text_zoom", Context.MODE_PRIVATE)
+        file.writeText(
+            """{"format":"other-backup","version":2,
+                "webApps":[{"id":"$APP_ID","name":"From elsewhere","url":"https://example.com","desktopMode":true}],
+                "settings":{"other_text_zoom":{"$APP_ID":120},"other_unknown":{"x":1}}}"""
+        )
+
+        manager.restore(manager.read(Uri.fromFile(file)))
+
+        val app = db.webAppDao().getAll().single { it.id == APP_ID }
+        assertEquals("From elsewhere", app.name)
+        assertTrue(app.desktopMode)
+        assertEquals(120, prefs.getInt(APP_ID, 0))
+        assertTrue(context.getSharedPreferences("trellis_unknown", Context.MODE_PRIVATE).all.isEmpty())
+        prefs.edit().remove(APP_ID).commit()
+
+        // A newer version's backup is still refused, whichever name it goes by
+        file.writeText("{\"format\":\"other-backup\",\"version\":99}")
+        assertThrows(IOException::class.java) { runBlocking { manager.read(Uri.fromFile(file)) } }
+        Unit
     }
 
     @Test
