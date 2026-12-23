@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and below. Web app logins and site data must not leave the device. -->
+<full-backup-content>
+    <exclude domain="root" path="app_webview/" />
+    <exclude domain="database" path="trellis.db" />
+    <exclude domain="database" path="trellis.db-wal" />
+    <exclude domain="database" path="trellis.db-shm" />
+</full-backup-content>

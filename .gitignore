@@ -1,0 +1,38 @@
+# Android & Gradle Build Outputs
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/app/build
+/captures
+.externalNativeBuild
+.cxx
+*.apk
+*.aab
+
+# Keystore files
+*.jks
+*.keystore
+keystore.properties
+trellis-signing/
+
+# Google Services / Sensitive
+google-services.json
+
+# Operating System Files
+Thumbs.db
+Desktop.ini
+
+# Local tooling
+.kotlin/
+
+# Native shield engine, built by cargo-ndk from native/adblock
+/native/adblock/target
+/app/src/main/jniLibs
