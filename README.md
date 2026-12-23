@@ -2,217 +2,287 @@
 
 # Trellis
 
-**Give the websites you use every day an Android app of their own. Ad blocking and userscripts come with it.**
+**Turn any website into its own Android app, with ad blocking, userscripts and background playback built in.**
 
-[![Download APK](https://img.shields.io/badge/Download%20APK-fdba3b?style=for-the-badge&logo=android&logoColor=black)](https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/releases)
+[![Download APK](https://img.shields.io/badge/Download%20APK-fdba3b?style=for-the-badge&logo=android&logoColor=black)](https://github.com/ElrinSufian/trellis/releases)
 
-[![Latest pre-release](https://img.shields.io/github/v/release/YOUR_NEW_GITHUB_USERNAME/trellis?include_prereleases&label=pre-release&color=fdba3b)](https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/YOUR_NEW_GITHUB_USERNAME/trellis/build-apk.yml?branch=main&label=build)](https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/actions/workflows/build-apk.yml)
+[![Release](https://img.shields.io/github/v/release/ElrinSufian/trellis?include_prereleases&label=release&color=fdba3b)](https://github.com/ElrinSufian/trellis/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/ElrinSufian/trellis/build-apk.yml?branch=main&label=build)](https://github.com/ElrinSufian/trellis/actions/workflows/build-apk.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-2.0-7F52FF?logo=kotlin&logoColor=white)
-[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
+[![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
-[Features](#features) · [Install](#install) · [Userscripts](#userscript-support) · [Privacy](#privacy) · [Build](#build-it-yourself) · [License](#license)
+[Install](#install) · [First steps](#first-steps) · [Features](#features) · [Userscripts](#userscript-reference) · [Privacy](#privacy-and-permissions) · [Building](#building) · [Licensing](#licensing)
 
 </div>
 
----
+Plenty of sites have no Android app, or have one you'd rather not install. Trellis gives such a site an icon, a window of its own in Recents and the whole screen to work with. You decide what each one may do: which gets your camera, which stays signed in to a second account, which needs your fingerprint to open.
 
-## What it does
+It needs no Trellis account and has no ads or analytics.
 
-Type in a site's address and Trellis puts it on your shelf as an app. From then on it runs full screen, shows up separately in Recents, and reopens on the page you last had up.
-
-A site doesn't have to support installing as a PWA for this to work. You can also keep two accounts apart by giving an app its own login. Everything runs on the phone: there is nothing to sign up for, and nothing is tracked.
-
-People who know Hermit or Native Alpha will recognize the idea. Trellis adds an ad blocker, a userscript engine, a tabbed browser, a downloads manager and media controls to it.
-
-> [!NOTE]
-> This is **beta** software and some things will break. When they do, [open an issue](https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/issues).
-
-## Features
-
-### Apps from websites
-
-- Every site you add has a shelf icon and a Recents entry, and fills the screen with no address bar in the way.
-- Switch away and the page is kept for you. Back out completely and the app starts over the next time.
-- Sign-ins carry across all your apps. **Separate login** walls one off when you need a second account.
-- Each app has its own switches for JavaScript, cookies, ad blocking, fullscreen, desktop mode, data saver, location, camera, microphone and protected media, plus its own page zoom and text size.
-- Hold an app to wipe its cache or all of its data. Nothing else on the shelf is affected.
-- A small floating ball at the screen edge gives you reload, home, the ad blocker, scripts, text size, desktop mode and an app switcher.
-
-### Downloads manager
-
-- One list for everything saved from your apps and the browser, newest at the top and grouped by day.
-- Narrow it to videos, images, audio or PDFs, or search by file name.
-- Each entry shows the file's size and the site it came from, with thumbnails for pictures and videos.
-- Follow a download as it runs, cancel it, or try again if it failed. A retry uses the same sign-in as the app that started it.
-- Open, share or delete files, or copy the original link.
-- Files that a page builds itself, such as a video joined from a stream, are saved too.
-
-### Pull to reload
-
-- Drag down from the top of a page to load it again.
-- It only reacts when the page was already at its top, so chats and feeds that scroll inside a page aren't reloaded by accident.
-- Don't want it? There is a switch in Settings.
-
-### Ad blocker
-
-- Nothing is blocked until you switch it on, and the app explains what will change before you do.
-- Filters come from EasyList, EasyPrivacy, uBlock Origin, Peter Lowe and AdGuard Mobile. Trellis fetches them from the publishers and renews them every few days.
-- It stops requests from pages and service workers, then tidies up the empty boxes with site-specific hiding rules.
-- Tap **Hide an element** to remove something yourself. One tap undoes it, and **My filters** holds the rules you've made.
-- You can switch it off for a single app or a single site.
-
-Filtering is done by [adblock-rust](https://github.com/brave/adblock-rust), the engine Brave wrote, compiled into the app. uBlock Origin itself is a browser extension and can't be loaded in an Android WebView.
-
-### Userscripts
-
-- Runs scripts at document start, ahead of the page's own JavaScript.
-- Comes with a manager and a code editor.
-- Understands Tampermonkey and Greasemonkey scripts. The [table below](#userscript-support) lists what is covered.
-
-### Browser
-
-- Tabs that are still there after a restart.
-- History you can clear.
-- A button to turn the page you're on into an app.
-
-### Media in the background
-
-- Leave an app and its audio or video plays on.
-- Your lock screen and notifications get the title, artist or channel, cover art and a seek bar.
-- Playlists get next and previous buttons. For anything else, those buttons jump 10 seconds.
-
-### Desktop mode
-
-- Requests a site's desktop layout in the same way as Chrome's "Desktop site" option.
-- Cloudflare's human check rejects it, since a WebView always sends the app's name with its requests. Trellis notices the check and offers to load the mobile site at desktop width.
-
-### Shelf and home screen
-
-- A 2x2 folder widget with three large icons for direct launch, and smaller ones that open the full set.
-- Show the shelf as icons, a grid or a list, sorted by last use, name or date added, or arranged by hand. The widget keeps the same order.
-- Pick an accent color and a background.
-- Request 60, 90 or 120 Hz, or let Adaptive decide, where the phone allows apps to choose. Unsupported rates can't be selected.
-- New users get a short tour, which can be replayed from Settings.
-
-### Screen time and battery
-
-- Time spent in each app, viewed by the hour or over a day, a week, 14 days, a month or a year.
-- A rough figure for the battery each app used while open, with a shortcut to Android's own battery page for precise numbers.
-
-### And also
-
-- Backup files that carry your apps and settings to another phone. Logins are left out to keep them safe.
-- Optional multi-finger gestures to reload, go back or forward, and change apps.
-- Cache that is trimmed once it reaches 500 MB, without signing you out.
-- A notice when there is a new release. You can also check by hand on the About screen.
+> [!IMPORTANT]
+> Trellis is in **beta**. Expect rough edges, and please [report what breaks](https://github.com/ElrinSufian/trellis/issues).
 
 ## Install
 
-You need a phone on **Android 8.0 (API 26)** or later.
+Trellis runs on **Android 8.0 or newer**, on arm64, 32-bit ARM and x86_64 devices.
 
-1. Get `Trellis-app-release-beta.apk` from the latest entry under [Releases](https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/releases).
-2. Open it. Android may ask you to allow installs from your browser or file manager.
-3. In Trellis, press **+** and type a site's address.
+1. Open [Releases](https://github.com/ElrinSufian/trellis/releases) and download `Trellis-app-release-beta.apk` from the newest one.
+2. Open the file. If Android blocks it, allow installs from the app you downloaded it with.
+3. Start Trellis. A short tour points out the main buttons.
 
-[Obtainium](https://github.com/ImranR98/Obtainium) works as well: give it `https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis` and enable pre-releases, because every release is a beta at the moment.
+**Updates.** Trellis looks for a new version up to twice a day, shows you what changed, and can download it and hand it to Android's installer. You can skip a version, or check yourself under **Settings > About**. Releases are all signed with the same key, so each installs over the last and keeps your data.
 
-**For the widget,** long-press the home screen, open **Widgets**, find **Trellis** and drag out **App folder**. Launchers differ a little in how they name these steps.
+**Obtainium.** Add `https://github.com/ElrinSufian/trellis` as a source and turn on pre-releases.
 
-## Userscript support
+## First steps
 
-Open a `.user.js` link to install a script, or write your own in the editor. A script is active wherever its metadata matches, in apps and in the browser.
-
-| Area | What works |
+| To do this | Go here |
 | --- | --- |
-| Metadata | `@match`, `@include`, `@exclude`, `@run-at`, `@require`, `@resource`, `@connect` |
-| Stored values | `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_addValueChangeListener`, `GM_removeValueChangeListener` |
-| Page and system | `GM_addStyle`, `GM_addElement`, `GM_setClipboard`, `GM_notification`, `GM_openInTab`, `GM_download` |
-| Requests | `GM_xmlhttpRequest`, `GM.xmlHttpRequest` |
-| Bundled resources | `GM_getResourceText`, `GM_getResourceURL` |
-| Menu, info and log | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_info`, `GM_log` |
+| Add a site | Tap **+** and enter its address. You can also share a link to Trellis from another app |
+| Change one app | Hold its icon, then **Web App Settings** |
+| Change every app at once | **Settings > Default app settings** |
+| Reach tools while in an app | Tap the small ball at the edge of the screen |
+| Turn on ad blocking | **Settings > Ad blocking** |
+| Put an app on your home screen | Hold its icon, then **Add to home screen** |
+| Add the folder widget | Hold your home screen, open **Widgets** and find **Trellis** |
+
+## Features
+
+### Web apps
+
+- **A window each.** Every app has its own entry in Recents and picks up on the page where you left it.
+- **Set up from the site.** Name, icon, colors and start page are read from the site's web manifest when it has one. You can type another name or upload your own icon.
+- **Separate logins.** Apps normally share sign-ins with each other and the browser. Give one a login of its own to use a second account on the same site.
+- **Extra domains.** List other addresses that should stay inside an app, such as a company sign-in page. Other outside links open in a small in-app browser.
+- **Floating ball.** Reload, go to the shelf, open the shield or your scripts, resize the page and text, switch to the desktop site, copy the link, find text on the page, or open it in another browser.
+- **App switcher.** Jump between open apps without going back to the shelf.
+- **Site notifications.** Notifications a site sends while its app is running appear as normal Android ones.
+- **Shared workers.** Web apps that depend on them, some Matrix clients for example, get a stand-in that Android's WebView lacks.
+- **File uploads and fullscreen video** work as they do in a browser.
+
+Each app can follow the defaults or have its own choice for:
+
+| Group | Settings |
+| --- | --- |
+| Access | JavaScript, files from other sites, insecure pages, location, camera, microphone, protected video |
+| Cookies and ads | Cookies, third-party cookies, ad blocking |
+| Display | Fullscreen, pinch to zoom, desktop site, images off to save data |
+| Its own only | Separate login, unlock required, extra domains, forced dark mode, custom CSS |
+
+Clearing one app's data signs you out of its site and leaves the other apps signed in. Apps that share sign-ins also share a cache, so clearing the cache of one clears it for them all.
+
+### App lock
+
+- Protect all of Trellis, or only the apps you pick, with your fingerprint, face or screen lock.
+- Lock again at once, or after 1, 5 or 15 minutes away.
+- Locked screens can be blanked in Recents, which also blocks screenshots of them.
+
+### Shield, the ad blocker
+
+The shield is **off until you turn it on**. It then works in your apps and in the browser.
+
+- **Blocking** stops ads, trackers and pop-ups before they load, including requests made by service workers.
+- **Hiding** removes the gaps that ads leave behind.
+- **Page fixes** deal with ads built into a page and with "turn off your ad blocker" walls.
+- **Keep pages working** hands a page a harmless replacement for some blocked scripts, so it doesn't break.
+- **Hide an element** lets you tap anything on a page to remove it, with undo.
+- **My filters** takes your own rules in the usual ad blocker syntax.
+- Counters show the ads, trackers and pop-ups stopped. One switch turns the shield off for a site.
+
+It uses EasyList, EasyPrivacy, five uBlock Origin lists, Peter Lowe's list and AdGuard's mobile ads list. They renew themselves about every four days. The matching is done by [adblock-rust](https://github.com/brave/adblock-rust), the engine from the Brave browser.
+
+### Userscripts
+
+- Install from a link, a file or a `.user.js` page, or write a script in the app.
+- The editor has undo and redo, find and replace, comment toggling, go to line, bracket jumping and keyboard shortcuts.
+- Opening the script list checks for updates, at most once a day. An update that asks for more access waits for your approval.
+- A console collects script logs and errors, and menu commands that scripts add are within reach on the page.
+- Scripts can be saved to a file, switched off, or have their stored values cleared.
+
+Supported metadata and functions are in the [reference](#userscript-reference).
+
+### Browser
+
+- Tabs that come back after a restart, and **incognito tabs** that stay out of history and are wiped when the last one closes.
+- Browsing history you can clear one page at a time or all at once.
+- Desktop site and page size for each tab, find in page, and sharing the shield and scripts with your apps.
+- Hold a link or picture to open it in a new tab, copy it or download it.
+- Turn the current page into an app from the menu.
+
+### Background playback
+
+- Sound and video keep going after you leave an app or lock the phone.
+- The notification and lock screen show the title, artist, cover and a seek bar.
+- Previous and next change track on sites with a playlist. Elsewhere they skip 10 seconds.
+- Playback gives way to calls and other media apps, and pauses when headphones are unplugged.
+
+### Downloads
+
+- One list for all apps and the browser, grouped by day, with search and filters for videos, images, audio, PDFs and other files.
+- Live progress, cancel, and another try for failed downloads.
+- Thumbnails, file size, source site and the space your downloads take up.
+- Open, share or delete a file, or copy its link.
+- Files a page creates by itself are saved too.
+
+### Desktop sites and blocked sites
+
+- Trellis can ask any site for its desktop version.
+- Some Cloudflare checks keep coming back in desktop mode. When one returns three times within two minutes, Trellis offers the mobile version in a desktop-width layout. You can also set it to always or never do that.
+- Some sites refuse to run inside other apps. Those can open in Chrome, Brave or Microsoft Edge instead, once or every time.
+
+### Shelf and home screen
+
+- Icons, grid or list view, with search.
+- Sort by last used, name or date added, or drag apps into your own order.
+- Categories, such as Social or Work, to filter the shelf.
+- Home screen shortcuts for single apps.
+- Two folder widgets: a resizable one with three large icons that open directly, and a classic one the size of a single icon.
+
+### Look and motion
+
+- Any accent color and background color, five gradient palettes, and glows with adjustable color, brightness and angle.
+- A glass look, a dimmed background inside apps, and a loading bar you can hide.
+- 60, 90 or 120 Hz, your screen's other rates, or an adaptive mode that slows down when nothing moves. This needs a phone that lets apps choose.
+
+### Gestures
+
+| Gesture | Does | At first |
+| --- | --- | --- |
+| Pull down at the top of a page | Reloads it | On |
+| Two fingers down | Reloads it | On |
+| Two fingers sideways | Goes back or forward | On |
+| Three fingers sideways | Switches app | Off |
+
+### Screen time and battery
+
+- Time in each app and in the browser, by day, week, 14 days, month or year, with an hourly view.
+- An estimate of the battery used while each app was open.
+
+### Storage and backup
+
+- Temporary files clear themselves when they pass 300 MB. You can also clear them by hand, or each time you leave an app. You stay signed in either way.
+- A backup file holds your apps, icons, scripts with their stored values, filters, browser history and settings.
+- **Not in a backup:** sign-ins, app locks, categories, custom CSS, forced dark mode, extra domains, downloads and usage figures.
+
+> [!CAUTION]
+> Backup files aren't encrypted. They contain your browser history and anything your scripts have stored, so keep them somewhere private.
+
+## Userscript reference
+
+**Metadata:** `@name`, `@namespace`, `@version`, `@description`, `@author`, `@match`, `@include`, `@exclude`, `@exclude-match`, `@run-at`, `@grant`, `@require`, `@resource`, `@connect`, `@noframes`, `@updateURL`, `@downloadURL`
+
+| Purpose | Functions |
+| --- | --- |
+| Storage | `GM_getValue`, `GM_setValue`, `GM_deleteValue`, `GM_listValues`, `GM_getValues`, `GM_setValues`, `GM_deleteValues` |
+| Watching storage | `GM_addValueChangeListener`, `GM_removeValueChangeListener` |
+| Network | `GM_xmlhttpRequest`, `GM_download` |
+| Page | `GM_addStyle`, `GM_addElement` |
+| Resources | `GM_getResourceText`, `GM_getResourceURL` |
+| Phone | `GM_setClipboard`, `GM_notification` (as a short on-screen message), `GM_openInTab` |
+| Menu and logs | `GM_registerMenuCommand`, `GM_unregisterMenuCommand`, `GM_log`, `GM_info` |
 
 > [!WARNING]
-> A userscript has full access to the pages it matches, including what you type there. Stick to scripts from people you trust.
+> A script can read and change everything on the pages it matches, passwords included. Only install scripts you trust.
 
-## Privacy
+## Privacy and permissions
 
-There is no account system, no analytics and no crash reporter. The shelf, history, sign-ins and usage figures are stored on the phone and nowhere else.
+Trellis has no server of its own and collects nothing. Your shelf, history, sign-ins and usage figures stay on your phone. Android's cloud backup and phone transfer skip your sign-ins and the app's database.
 
-Besides the pages you visit, these are the connections Trellis makes:
+Apart from the pages you open, Trellis connects to:
 
-| Where | What for |
+| Address | Reason | When |
+| --- | --- | --- |
+| GitHub | New versions, their notes and the APK | Up to twice a day |
+| easylist.to, ublockorigin.github.io, pgl.yoyo.org, filters.adtidy.org | Block lists | With the shield on |
+| GitHub, jsDelivr | Helper scripts for the shield | With the shield on |
+| Sites you add | Icon and web manifest | When you add them |
+| Addresses named by your userscripts | Script updates, libraries and resources | If you use scripts |
+| Wherever a page keeps its cover art | Picture for the media notification | During playback |
+| Google Search | Searches | When you type words in the address bar |
+
+The sites you visit can still see your visit, as in any browser.
+
+| Android permission | Used for |
 | --- | --- |
-| The filter lists' publishers | Fetching and renewing block lists |
-| GitHub | Looking for a new version, and Brave's adblock-resources scripts |
-| jsDelivr | uBlock Origin's helper scripts for the ad blocker |
-| Sites on your shelf | Their icons |
-| Wherever a page hosts its cover art | The picture in the media notification |
+| Internet, network state | Loading pages |
+| Notifications | Media controls and site notifications |
+| Foreground service, media playback | Playing after you leave an app |
+| Install packages | Installing Trellis updates |
+| Camera, microphone, audio settings, location | Sites you allow. Each also has a switch in Trellis |
+| Write to storage | Downloads, on Android 9 and older only |
 
-Text typed in the address bar that isn't an address is searched on Google. As with any browser, a site can see that you visited it.
+## Building
 
-## Build it yourself
-
-Install these first:
-
-- JDK 17
-- The Android SDK with API 35, and an NDK
-- Rust and [cargo-ndk](https://github.com/bbqsrc/cargo-ndk), which compile the ad block engine
+You need JDK 17, the Android SDK with API 35 and an NDK, plus Rust with [cargo-ndk](https://github.com/bbqsrc/cargo-ndk).
 
 ```bash
-git clone https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis.git
+git clone https://github.com/ElrinSufian/trellis.git
 cd trellis
-
-# Compile the ad block engine into app/src/main/jniLibs
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
-(cd native/adblock && cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -P 26 -o ../../app/src/main/jniLibs build --release)
 
+# The ad blocking engine
+cd native/adblock
+cargo ndk -t arm64-v8a -t armeabi-v7a -t x86_64 -P 26 -o ../../app/src/main/jniLibs build --release
+cd ../..
+
+# The app, written to app/build/outputs/apk/debug/
 ./gradlew assembleDebug
 ```
 
-Look for the result at `app/build/outputs/apk/debug/app-debug.apk`.
+To sign a release build with your own key, point `TRELLIS_SIGNING_PROPERTIES` at a properties file holding `storeFile`, `storePassword`, `keyAlias` and `keyPassword`, then run `./gradlew assembleRelease`. Without it, the debug key is used. A build of yours can't replace an official one, since the keys differ.
 
-For `./gradlew assembleRelease`, set `TRELLIS_SIGNING_PROPERTIES` to the path of a `keystore.properties` file to sign with your key. If it isn't set, the debug key is used. Android won't install your build over an official one, because the official key is private.
-
-| Part | Built with |
-| --- | --- |
-| App | Kotlin 2.0 on Java 17 |
-| Ad block engine | Rust, using Brave's adblock-rust |
-| Android versions | Targets 15 (API 35), runs on 8.0 (API 26) and up |
-| Pages | Android WebView and AndroidX WebKit |
-| Database | Room over SQLite |
-| HTTP | OkHttp |
-| Interface | Android Views with Material 3 |
+The app is written in Kotlin with Android Views, Room and AndroidX WebKit. The folders under `app/src/main/java/dev/sufian/trellis` are `data` (database, settings, backups), `engine` (pages, shield, scripts, media) and `ui` (screens).
 
 ## Contributing
 
-Found a bug or want something added? [Issues](https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/issues) is the place. Bug reports are easiest to act on when they name the phone, its Android version and the site. Past changes are in the [changelog](CHANGELOG.md).
+Bug reports and ideas go in [Issues](https://github.com/ElrinSufian/trellis/issues). For a bug, please include your phone, its Android version, the Trellis version and the site. The [changelog](CHANGELOG.md) lists what each release brought.
 
-## Thanks
+## Licensing
 
-The ad blocker rests on other people's work: Brave's [adblock-rust](https://github.com/brave/adblock-rust) and [adblock-resources](https://github.com/brave/adblock-resources), and the lists kept up by [EasyList](https://easylist.to), [uBlock Origin](https://github.com/uBlockOrigin/uAssets), [Peter Lowe](https://pgl.yoyo.org/adservers/) and [AdGuard](https://github.com/AdguardTeam/AdguardFilters).
+### Trellis
 
-## License
+Copyright (c) 2026 Elrin Sufian.
 
-Copyright (c) 2026 Elrin Sufian. The code written for Trellis is under the [PolyForm Noncommercial License 1.0.0](LICENSE).
+The source is public under the [PolyForm Noncommercial License 1.0.0](LICENSE). It is source-available rather than open source, because commercial use isn't allowed.
 
-Personal and other noncommercial use is fine, and so is modifying it or passing it on, provided the license and copyright notice go along. Selling it or using it commercially is not allowed. The [LICENSE](LICENSE) file has the actual terms; this paragraph only sums them up.
+| You may | You may not |
+| --- | --- |
+| Use it for personal and other noncommercial purposes | Sell it, or use it commercially |
+| Read it, change it and build on it for those purposes | Remove the license or the `Required Notice` line |
+| Share copies, changed or not, with the license and notice included | Pass it on under other terms |
+
+This is a summary. The [LICENSE](LICENSE) file is what applies. Trellis comes as it is, without any warranty.
 
 ### Name and icon
 
-The Trellis name and icon identify this project. Personal builds can keep them. If you publish a modified version, use your own name, icon and `applicationId`, so nobody mistakes it for the official one.
+The license covers the code. The Trellis name and icon stand for this project, so please publish a modified version under another name, icon and `applicationId`. For a build you keep to yourself, there's no need.
 
-### Third-party code
+### Libraries in the app
 
-These parts keep their own licenses:
+Each keeps its own license. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) has the full list with copyright notices and license texts.
 
-| Component | License |
+| Library | By | License |
+| --- | --- | --- |
+| [adblock-rust](https://github.com/brave/adblock-rust) | Brave Software | MPL 2.0 |
+| AndroidX, including Room, WebKit, Browser and Biometric | The Android Open Source Project | Apache 2.0 |
+| [Material Components](https://github.com/material-components/material-components-android) | Google | Apache 2.0 |
+| [Kotlin](https://github.com/JetBrains/kotlin) and [Kotlin Coroutines](https://github.com/Kotlin/kotlinx.coroutines) | JetBrains | Apache 2.0 |
+| [OkHttp](https://github.com/square/okhttp) and [Okio](https://github.com/square/okio) | Square | Apache 2.0 |
+| [Gson](https://github.com/google/gson) | Google | Apache 2.0 |
+| Other Rust libraries, including jni, serde_json, flate2 and ICU4X | Their authors | MIT, Apache 2.0, Unicode 3.0 and similar |
+
+adblock-rust is used unmodified. Its source is at the link above and on [crates.io](https://crates.io/crates/adblock).
+
+### Block lists and helper scripts
+
+These are **not part of Trellis**, neither in this repository nor in the APK. If you turn the shield on, your phone downloads them from their publishers, and their terms apply.
+
+| Source | Publisher |
 | --- | --- |
-| [adblock-rust](https://github.com/brave/adblock-rust) by Brave | Mozilla Public License 2.0 |
-| [jni](https://github.com/jni-rs/jni-rs) and [serde_json](https://github.com/serde-rs/json) | MIT or Apache License 2.0 |
-| AndroidX, Material Components and Room | Apache License 2.0 |
-| [OkHttp](https://github.com/square/okhttp) | Apache License 2.0 |
-| Kotlin and kotlinx.coroutines | Apache License 2.0 |
+| [EasyList and EasyPrivacy](https://easylist.to) | The EasyList authors |
+| [uBlock Origin lists](https://github.com/uBlockOrigin/uAssets) and [scripts](https://github.com/gorhill/uBlock) | The uBlock Origin project, under GPL 3.0 |
+| [Ad server list](https://pgl.yoyo.org/adservers/) | Peter Lowe |
+| [Mobile ads filter](https://github.com/AdguardTeam/AdguardFilters) | AdGuard |
+| [adblock-resources](https://github.com/brave/adblock-resources) | Brave Software, under MPL 2.0 |
 
-The app also lists them, under **Settings → About Trellis & Licenses**. Filter lists and helper scripts are not shipped with Trellis. The app downloads them from their publishers, whose licenses apply.
+Trellis isn't affiliated with any of these projects, or with the websites you open in it. Product names belong to their owners.

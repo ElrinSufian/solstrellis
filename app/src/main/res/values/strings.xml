@@ -29,9 +29,9 @@
     <string name="up_to_date">You\'re up to date (%s)</string>
     <string name="update_available">Update available (%s)</string>
     <string name="github_repository">Trellis on GitHub</string>
-    <string name="github_repo_url">https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis</string>
+    <string name="github_repo_url">https://github.com/ElrinSufian/trellis</string>
     <string name="report_issue">Report a problem</string>
-    <string name="report_issue_url">https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis/issues</string>
+    <string name="report_issue_url">https://github.com/ElrinSufian/trellis/issues</string>
     <string name="badge_zero_telemetry">No tracking</string>
     <string name="disclaimer_warranty">Trellis comes as it is, with no warranty of any kind. Use it at your own risk.</string>
     <string name="open_source_licenses">Open Source Licenses</string>

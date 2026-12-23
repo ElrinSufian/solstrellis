@@ -1,8 +1,8 @@
-Required Notice: Copyright (c) 2026 Elrin Sufian (https://github.com/YOUR_NEW_GITHUB_USERNAME/trellis)
+Required Notice: Copyright (c) 2026 Elrin Sufian (https://github.com/ElrinSufian/trellis)
 
 These terms cover Trellis's own code. Third-party code included in Trellis, such as Brave's
 adblock-rust (Mozilla Public License 2.0) and the AndroidX libraries (Apache License 2.0), stays
-under its own license; the README's "Third-party code" section lists it.
+under its own license; THIRD_PARTY_NOTICES.md lists it.
 
 # PolyForm Noncommercial License 1.0.0
 

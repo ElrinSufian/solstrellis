@@ -1,26 +1,55 @@
-# Trellis Changelog
+# Changelog
 
-What each version of Trellis brings.
-
----
+Every Trellis release and what it brought, newest first. Versions are numbered major.minor.patch, and `-beta` marks one that is still being tested.
 
 ## [1.0.0-beta] - 2026-12-24
 
-The first public beta of Trellis.
+The first release. Trellis turns websites into Android apps, each with its own window, settings and, if you like, its own login. It needs Android 8.0 or newer.
 
-### Added
-- **Websites as apps**: Add any site and it gets its own icon on your shelf, its own entry in Recents and a full screen without browser bars. It reopens on the page you left.
-- **Shared or separate sign-ins**: Your apps and the browser share sign-ins. Turn on Separate login for an app that needs a second account.
-- **Settings for each app**: Choose permissions, cookies, desktop mode, zoom, text size and more, and clear one app's cache or data without touching the rest.
-- **Ad blocking**: Built on Brave's adblock-rust and well-known public lists. It stays off until you turn it on. You can hide any part of a page yourself, write your own filters, or switch blocking off for one site.
-- **Userscripts**: Install or write scripts in the app, with support for Tampermonkey and Greasemonkey metadata and APIs.
-- **Downloads manager**: Files from your apps and the browser in one list, grouped by day, with search, type filters, progress, and retry for downloads that failed.
-- **Pull to reload**: Pull down at the top of a page to load it again. Feeds and chats that scroll inside the page keep scrolling, and Settings has a switch to turn it off.
-- **Browser**: Tabs, history, and a button that adds the current page to your shelf.
-- **Background playback**: Audio and video carry on after you leave an app, with a cover, a seek bar and track controls in the notification.
-- **Desktop mode**: Asks sites for their desktop version, and offers the mobile one when a Cloudflare check won't accept it.
-- **Home screen folder**: A widget that opens your apps from the home screen.
-- **Screen time and battery**: See how long you spent in each app and an estimate of the battery it used. The numbers stay on your phone.
-- **Look and feel**: Icons, grid or list, your own sort order, accent colors, backgrounds and a refresh rate setting.
-- **Backups**: Export your apps and settings to a file and import them again. Logins aren't included.
-- **Update notices**: Trellis tells you when a new version is out and can install it for you.
+### Web apps
+- **Add any site**: Type an address or share a link to Trellis. The name, icon and colors come from the site, and you can change the name and icon.
+- **Own window**: Each app has its own place in Recents and reopens where you left it.
+- **Settings for each app**: Control JavaScript, cookies, location, camera, microphone, protected video, images, zoom, fullscreen and the desktop site, for one app or for all.
+- **Separate login**: Use a second account on the same site.
+- **Extra domains**: Keep sign-in pages and other companion sites inside the app.
+- **Dark mode and custom CSS**: Darken a site that has no dark theme, or restyle it yourself.
+- **Floating ball**: Page tools and an app switcher at the edge of the screen.
+- **Site notifications**: Notifications from a running web app arrive as Android ones.
+- **Shared worker support**: Runs web apps that need shared workers, such as some Matrix clients.
+
+### Privacy and safety
+- **App lock**: Protect Trellis or single apps with a fingerprint, face or screen lock, with a choice of when they lock again.
+- **Shield**: Blocks ads, trackers and pop-ups with well-known public lists. It stays off until you turn it on, and can be turned off for one site.
+- **Hide an element**: Tap a part of a page to remove it, or write your own filters.
+- **No tracking**: No account, analytics or ads in Trellis itself.
+
+### Browser and scripts
+- **Browser**: Tabs that survive a restart, incognito tabs, history, find in page, and a way to turn a page into an app.
+- **Userscripts**: Install or write scripts with Tampermonkey and Greasemonkey style functions, using a built-in editor and console.
+- **Script updates**: Checked when you open the script list, at most once a day. An update that wants more access asks you first.
+
+### Media and files
+- **Background playback**: Sound and video continue after you leave, with cover, seek bar and track buttons in the notification.
+- **Downloads**: One searchable list with filters, progress and another try for failed files. Files made by a page are saved too.
+
+### Sites that push back
+- **Repeating Cloudflare checks**: If a check keeps returning in desktop mode, Trellis offers the mobile version in a wide layout.
+- **Sites that refuse to run in apps**: Open them in Chrome, Brave or Microsoft Edge, once or always.
+
+### Shelf, look and phone
+- **Shelf**: Icons, grid or list, with search, categories, sorting and your own order.
+- **Home screen**: Shortcuts for single apps and two folder widgets.
+- **Themes**: Accent and background colors, gradient palettes, glows and a glass look.
+- **Refresh rate**: Pick a rate or let it adapt, on phones that let apps choose.
+- **Gestures**: Pull down to reload, and swipe with two or three fingers to reload, move through pages or switch apps.
+- **Screen time and battery**: See the time spent in each app and an estimate of the battery it used.
+
+### Upkeep
+- **Backups**: Save your apps, scripts, filters, history and settings to a file and restore them. Sign-ins aren't included.
+- **Automatic cleanup**: Temporary files are cleared once they pass 300 MB, and you stay signed in.
+- **Updates in the app**: Trellis tells you about a new version, shows what changed and downloads it for you.
+
+### Known limits
+- Some sites with a strict Cloudflare check may still refuse to load inside Trellis. Open those in another browser.
+- Separate logins and forced dark mode need a recent Android System WebView.
+- Some phones, Xiaomi models among them, choose the refresh rate themselves.
