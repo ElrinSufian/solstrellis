@@ -32,7 +32,7 @@ Solstrellis runs on **Android 8.0 or newer**, on arm64, 32-bit ARM and x86_64 de
 2. Open the file. If Android blocks it, allow installs from the app you downloaded it with.
 3. Start Solstrellis. A short tour points out the main buttons.
 
-**Updates.** Solstrellis looks for a new version up to twice a day, shows you what changed, and can download it and hand it to Android's installer. You can skip a version, or check yourself under **Settings > About**. Releases are all signed with the same key, so each installs over the last and keeps your data.
+**Updates.** Solstrellis looks for a new version when you open it, shows you what changed, and can download it and hand it to Android's installer. You can skip a version, or check yourself under **Settings > About**. Releases are all signed with the same key, so each installs over the last and keeps your data.
 
 **Obtainium.** Add `https://github.com/ElrinSufian/solstrellis` as a source.
 
@@ -197,7 +197,7 @@ Apart from the pages you open, Solstrellis connects to:
 
 | Address | Reason | When |
 | --- | --- | --- |
-| GitHub | New versions, their notes and the APK | Up to twice a day |
+| GitHub | New versions, their notes and the APK | When you open Solstrellis, at most every 5 minutes |
 | easylist.to, ublockorigin.github.io, pgl.yoyo.org, filters.adtidy.org | Block lists | With the shield on |
 | GitHub, jsDelivr | Helper scripts for the shield | With the shield on |
 | Sites you add | Icon and web manifest | When you add them |
