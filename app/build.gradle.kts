@@ -73,7 +73,7 @@ android {
         minSdk = 26
         targetSdk = 35
         // The one line to change for a release
-        versionName = "1.0.1-beta"
+        versionName = "1.0.2"
         versionCode = versionCodeOf(versionName!!)
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

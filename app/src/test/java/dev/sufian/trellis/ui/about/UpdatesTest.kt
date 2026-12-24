@@ -15,15 +15,16 @@ class UpdatesTest {
         assertEquals(101009, Updates.versionCodeOf("1.1.0"))
         assertEquals(102000, Updates.versionCodeOf("1.2.0-beta"))
         assertEquals(102009, Updates.versionCodeOf("1.2.0"))
+        assertEquals(100029, Updates.versionCodeOf("1.0.2"))
         assertNull(Updates.versionCodeOf("1.2"))
         assertNull(Updates.versionCodeOf("1.100.0"))
     }
 
     @Test
     fun trustedApkUrlValidation() {
-        val direct = Updates.releaseApkUrl("ElrinSufian/solstrellis", "1.2.0-beta")
+        val direct = Updates.releaseApkUrl("ElrinSufian/solstrellis", "1.0.2")
         assertEquals(
-            "https://github.com/ElrinSufian/solstrellis/releases/download/v1.2.0-beta/Solstrellis-app-release-beta.apk",
+            "https://github.com/ElrinSufian/solstrellis/releases/download/v1.0.2/Solstrellis-app-release.apk",
             direct
         )
         assertTrue(Updates.isTrustedApkUrl(direct))

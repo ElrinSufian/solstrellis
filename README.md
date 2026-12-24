@@ -8,7 +8,7 @@
 
 [![Download APK](https://img.shields.io/badge/Download%20APK-fdba3b?style=for-the-badge&logo=android&logoColor=black)](https://github.com/ElrinSufian/solstrellis/releases)
 
-[![Release](https://img.shields.io/github/v/release/ElrinSufian/solstrellis?include_prereleases&label=release&color=fdba3b)](https://github.com/ElrinSufian/solstrellis/releases)
+[![Release](https://img.shields.io/github/v/release/ElrinSufian/solstrellis?label=release&color=fdba3b)](https://github.com/ElrinSufian/solstrellis/releases)
 [![Build](https://img.shields.io/github/actions/workflow/status/ElrinSufian/solstrellis/build-apk.yml?branch=main&label=build)](https://github.com/ElrinSufian/solstrellis/actions/workflows/build-apk.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
@@ -22,19 +22,22 @@ Plenty of sites have no Android app, or have one you'd rather not install. Solst
 It needs no Solstrellis account and has no ads or analytics.
 
 > [!IMPORTANT]
-> Solstrellis used to be called **Trellis**. It's the same app, and it's in **beta**. Expect rough edges, and please [report what breaks](https://github.com/ElrinSufian/solstrellis/issues).
+> Solstrellis used to be called **Trellis**. It's the same app. If something breaks, please [report it](https://github.com/ElrinSufian/solstrellis/issues).
 
 ## Install
 
 Solstrellis runs on **Android 8.0 or newer**, on arm64, 32-bit ARM and x86_64 devices.
 
-1. Open [Releases](https://github.com/ElrinSufian/solstrellis/releases) and download `Solstrellis-app-release-beta.apk` from the newest one.
+1. Open [Releases](https://github.com/ElrinSufian/solstrellis/releases) and download `Solstrellis-app-release.apk` from the newest one.
 2. Open the file. If Android blocks it, allow installs from the app you downloaded it with.
 3. Start Solstrellis. A short tour points out the main buttons.
 
 **Updates.** Solstrellis looks for a new version up to twice a day, shows you what changed, and can download it and hand it to Android's installer. You can skip a version, or check yourself under **Settings > About**. Releases are all signed with the same key, so each installs over the last and keeps your data.
 
-**Obtainium.** Add `https://github.com/ElrinSufian/solstrellis` as a source and turn on pre-releases.
+**Obtainium.** Add `https://github.com/ElrinSufian/solstrellis` as a source.
+
+> [!IMPORTANT]
+> **Coming from 1.0.1-beta or older?** From 1.0.2 on, Solstrellis has a new app ID, so Android installs it next to the old one instead of over it. Make a backup in the old app's Settings, install the new version, restore the backup, then uninstall the old one. You'll need to sign in to your sites again, and set up app locks, categories, dark mode, custom CSS and extra domains again. This happens only once: later updates install over 1.0.2.
 
 ## First steps
 
