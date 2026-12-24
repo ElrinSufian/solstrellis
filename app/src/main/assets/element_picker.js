@@ -1,4 +1,4 @@
-// Trellis's element picker. Injected on demand by ElementPicker.kt, which handles the touches and
+// Solstrellis's element picker. Injected on demand by ElementPicker.kt, which handles the touches and
 // the bar, and calls in with positions as fractions of the page's visible area.
 (function () {
   var NAME = '__PICKER__';

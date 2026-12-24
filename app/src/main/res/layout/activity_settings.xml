@@ -186,7 +186,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="How to use Trellis"
+                    android:text="How to use Solstrellis"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -527,7 +527,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="1dp"
-                            android:text="Pick a faster rate if Trellis feels stuck at 60 Hz. Faster rates use more battery."
+                            android:text="Pick a faster rate if Solstrellis feels stuck at 60 Hz. Faster rates use more battery."
                             android:textColor="@color/text_muted"
                             android:textSize="10sp" />
 
@@ -797,7 +797,7 @@
                     android:focusable="true" />
             </LinearLayout>
 
-            <!-- Section 5: About Trellis Row -->
+            <!-- Section 5: About Solstrellis Row -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -825,7 +825,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="About 𝕿𝖗𝖊𝖑𝖑𝖎𝖘 &amp; Licenses"
+                    android:text="About 𝕾𝖔𝖑𝖘𝖙𝖗𝖊𝖑𝖑𝖎𝖘 &amp; Licenses"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp"
                     android:textStyle="bold" />

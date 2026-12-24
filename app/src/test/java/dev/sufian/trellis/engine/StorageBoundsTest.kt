@@ -67,9 +67,11 @@ class StorageBoundsTest {
     @Test
     fun cleansOldAndCurrentUpdateApksOnly() {
         val current = Updates.versionCodeOf("1.1.0-beta")!!
-        assertTrue(Updates.shouldDeleteUpdateApk("Trellis-v1.0.3-beta.apk", current))
+        assertTrue(Updates.shouldDeleteUpdateApk("Solstrellis-v1.0.3-beta.apk", current))
+        assertTrue(Updates.shouldDeleteUpdateApk("Solstrellis-v1.1.0-beta.apk", current))
+        assertFalse(Updates.shouldDeleteUpdateApk("Solstrellis-v1.1.0.apk", current))
+        assertFalse(Updates.shouldDeleteUpdateApk("Solstrellis-v1.2.0-beta.apk", current))
         assertTrue(Updates.shouldDeleteUpdateApk("Trellis-v1.1.0-beta.apk", current))
-        assertFalse(Updates.shouldDeleteUpdateApk("Trellis-v1.1.0.apk", current))
         assertFalse(Updates.shouldDeleteUpdateApk("Trellis-v1.2.0-beta.apk", current))
         assertFalse(Updates.shouldDeleteUpdateApk("other-file.apk", current))
     }

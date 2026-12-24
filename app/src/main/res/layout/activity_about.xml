@@ -221,7 +221,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="github.com/ElrinSufian/trellis"
+                        android:text="github.com/ElrinSufian/solstrellis"
                         android:textColor="@color/text_muted"
                         android:textSize="10sp"
                         android:fontFamily="monospace" />
@@ -544,7 +544,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Trellis (PolyForm Noncommercial 1.0.0)"
+                        android:text="Solstrellis (PolyForm Noncommercial 1.0.0)"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -565,7 +565,7 @@
                     android:visibility="gone"
                     android:paddingHorizontal="12dp"
                     android:paddingBottom="12dp"
-                    android:text="Copyright (c) 2026 Elrin Sufian\n\nYou may use and change Trellis for personal and other noncommercial purposes. You may not sell it or use it commercially.\n\nThis is a summary. The terms that apply are the PolyForm Noncommercial License 1.0.0:\nhttps://polyformproject.org/licenses/noncommercial/1.0.0"
+                    android:text="Copyright (c) 2026 Elrin Sufian\n\nYou may use and change Solstrellis for personal and other noncommercial purposes. You may not sell it or use it commercially.\n\nThis is a summary. The terms that apply are the PolyForm Noncommercial License 1.0.0:\nhttps://polyformproject.org/licenses/noncommercial/1.0.0"
                     android:textColor="@color/text_muted"
                     android:textSize="10sp"
                     android:fontFamily="monospace" />
@@ -615,7 +615,7 @@
                     android:visibility="gone"
                     android:paddingHorizontal="12dp"
                     android:paddingBottom="12dp"
-                    android:text="Trellis downloads these lists from their publishers. They aren't part of the app, and each stays under its own license.\n\nEasyList and EasyPrivacy: The EasyList authors\nuBlock filters, privacy, badware, unbreak and quick fixes: The uBlock Origin project\nAd and tracking server list: Peter Lowe\nMobile ads filter: AdGuard\n\nThe scripts and stand-in files some rules call for are downloaded the same way: uBlock Origin's under the GNU GPLv3, and Brave's. None of them is part of the app.\n\nTrellis isn't made by or affiliated with any of them."
+                    android:text="Solstrellis downloads these lists from their publishers. They aren't part of the app, and each stays under its own license.\n\nEasyList and EasyPrivacy: The EasyList authors\nuBlock filters, privacy, badware, unbreak and quick fixes: The uBlock Origin project\nAd and tracking server list: Peter Lowe\nMobile ads filter: AdGuard\n\nThe scripts and stand-in files some rules call for are downloaded the same way: uBlock Origin's under the GNU GPLv3, and Brave's. None of them is part of the app.\n\nSolstrellis isn't made by or affiliated with any of them."
                     android:textColor="@color/text_muted"
                     android:textSize="10sp"
                     android:fontFamily="monospace" />
@@ -644,7 +644,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Libraries Trellis uses"
+                        android:text="Libraries Solstrellis uses"
                         android:textColor="@color/text_primary"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -665,7 +665,7 @@
                     android:visibility="gone"
                     android:paddingHorizontal="12dp"
                     android:paddingBottom="12dp"
-                    android:text="adblock-rust: Brave Software, under the Mozilla Public License 2.0. Its source is at https://github.com/brave/adblock-rust. The Rust libraries it builds on are under permissive licenses such as MIT, Apache 2.0 and Unicode 3.0.\n\nAndroidX (Core, AppCompat, Biometric, Browser, ConstraintLayout, Lifecycle, RecyclerView, Room, SwipeRefreshLayout, WebKit) and Material Components: The Android Open Source Project\nKotlin and Kotlin Coroutines: JetBrains\nOkHttp and Okio: Square\nGson: Google\n\nThese libraries are licensed under the Apache License, Version 2.0 (the 'License'); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0\n\nThe full list, with every license text:\nhttps://github.com/ElrinSufian/trellis/blob/main/THIRD_PARTY_NOTICES.md"
+                    android:text="adblock-rust: Brave Software, under the Mozilla Public License 2.0. Its source is at https://github.com/brave/adblock-rust. The Rust libraries it builds on are under permissive licenses such as MIT, Apache 2.0 and Unicode 3.0.\n\nAndroidX (Core, AppCompat, Biometric, Browser, ConstraintLayout, Lifecycle, RecyclerView, Room, SwipeRefreshLayout, WebKit) and Material Components: The Android Open Source Project\nKotlin and Kotlin Coroutines: JetBrains\nOkHttp and Okio: Square\nGson: Google\n\nThese libraries are licensed under the Apache License, Version 2.0 (the 'License'); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0\n\nThe full list, with every license text:\nhttps://github.com/ElrinSufian/solstrellis/blob/main/THIRD_PARTY_NOTICES.md"
                     android:textColor="@color/text_muted"
                     android:textSize="10sp"
                     android:fontFamily="monospace" />
@@ -687,7 +687,7 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:text="𝕿𝖗𝖊𝖑𝖑𝖎𝖘 • Made for speed and privacy."
+                android:text="𝕾𝖔𝖑𝖘𝖙𝖗𝖊𝖑𝖑𝖎𝖘 • Made for speed and privacy."
                 android:textColor="@color/text_secondary"
                 android:textSize="10sp"
                 android:gravity="center"

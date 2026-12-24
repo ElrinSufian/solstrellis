@@ -25,7 +25,7 @@ import java.io.File
 import java.io.IOException
 
 /**
- * trellis-backup.json holds the shelf, scripts with their files and stored values, icons,
+ * solstrellis-backup.json holds the shelf, scripts with their files and stored values, icons,
  * browser history and settings. Logins are deliberately not included: they stay in each WebView profile.
  */
 class BackupManager(private val context: Context) {
@@ -98,9 +98,9 @@ class BackupManager(private val context: Context) {
                 else -> throw IOException("Not a backup")
             }
         } catch (e: Exception) {
-            throw IOException("That isn't a Trellis backup")
+            throw IOException("That isn't a Solstrellis backup")
         }
-        if (backup.version > VERSION) throw IOException("That backup is from a newer version of Trellis")
+        if (backup.version > VERSION) throw IOException("That backup is from a newer version of Solstrellis")
         backup
     }
 

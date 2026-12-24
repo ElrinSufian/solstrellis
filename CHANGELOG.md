@@ -1,6 +1,12 @@
 # Changelog
 
-Every Trellis release and what it brought, newest first. Versions are numbered major.minor.patch, and `-beta` marks one that is still being tested.
+Every Solstrellis release and what it brought, newest first. The app was called Trellis up to 1.0.0-beta. Versions are numbered major.minor.patch, and `-beta` marks one that is still being tested.
+
+## [Unreleased]
+
+### Changed
+- **New name**: Trellis is now Solstrellis. It's the same app, so it updates over Trellis and keeps your apps, sign-ins and settings. Backups made in Trellis still restore.
+- **New logo**: A sharp ST with an amber blade, on the app icon, the About screen and notifications.
 
 ## [1.0.0-beta] - 2026-12-24
 

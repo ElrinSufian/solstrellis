@@ -1,12 +1,12 @@
 # Third-party notices
 
-Trellis's own code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The software below belongs to its authors and stays under its own licenses, whose notices and texts are reproduced here.
+Solstrellis's own code is under the [PolyForm Noncommercial License 1.0.0](LICENSE). The software below belongs to its authors and stays under its own licenses, whose notices and texts are reproduced here.
 
-Block lists and the scripts that go with them are not listed, because Trellis doesn't include them. The app downloads them from their publishers.
+Block lists and the scripts that go with them are not listed, because Solstrellis doesn't include them. The app downloads them from their publishers.
 
 ## Source code under the Mozilla Public License
 
-Trellis includes [adblock-rust](https://github.com/brave/adblock-rust) 0.13.5 by Brave Software, unmodified, under the Mozilla Public License 2.0. You can get its source from that repository or from [crates.io](https://crates.io/crates/adblock).
+Solstrellis includes [adblock-rust](https://github.com/brave/adblock-rust) 0.13.5 by Brave Software, unmodified, under the Mozilla Public License 2.0. You can get its source from that repository or from [crates.io](https://crates.io/crates/adblock).
 
 ## Android and Kotlin libraries
 

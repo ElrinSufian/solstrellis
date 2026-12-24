@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="18 18 72 72" role="img" aria-label="Solstrellis logo">
+  <rect x="18.25" y="18.25" width="71.5" height="71.5" rx="17" fill="#0E0F12" stroke="#FFFFFF" stroke-opacity=".15" stroke-width=".5"/>
+  <path fill="#FFFFFF" d="M81.71,36.41L44.99,36.41L41.11,39.46L37.83,51.70L40.07,54.77L47.72,54.77L46.29,60.12L34.05,60.12L26.29,66.24L47.71,66.24L51.59,63.18L54.66,51.70L52.42,48.64L44.77,48.64L46.41,42.52L73.95,42.52Z"/>
+  <path fill="#FDBA3B" d="M62.63,44.82L68.75,44.82L64.03,62.42L55.45,71.59Z"/>
+</svg>

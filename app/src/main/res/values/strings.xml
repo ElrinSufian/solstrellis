@@ -1,8 +1,8 @@
 <resources>
-    <string name="app_name">Trellis</string>
+    <string name="app_name">Solstrellis</string>
     <!-- The styled name, for titles only. Everything else, including the installed app name, uses app_name -->
-    <string name="brand_name">𝕿𝖗𝖊𝖑𝖑𝖎𝖘</string>
-    <string name="shelf_title">𝕿𝖗𝖊𝖑𝖑𝖎𝖘</string>
+    <string name="brand_name">𝕾𝖔𝖑𝖘𝖙𝖗𝖊𝖑𝖑𝖎𝖘</string>
+    <string name="shelf_title">𝕾𝖔𝖑𝖘𝖙𝖗𝖊𝖑𝖑𝖎𝖘</string>
     <string name="search_hint">Search your apps</string>
     <string name="view_icons">Icons</string>
     <string name="view_grid">Grid</string>
@@ -21,19 +21,19 @@
     <string name="folder_empty">No apps yet. Tap here to add one.</string>
     
     <!-- About & Licenses -->
-    <string name="about_title">About 𝕿𝖗𝖊𝖑𝖑𝖎𝖘</string>
+    <string name="about_title">About 𝕾𝖔𝖑𝖘𝖙𝖗𝖊𝖑𝖑𝖎𝖘</string>
     <string name="about_tagline">Your favorite websites, as apps of their own</string>
     <string name="check_for_updates">Check for updates</string>
     <string name="checking_updates">Checking for updates...</string>
     <string name="release_stage">Beta</string>
     <string name="up_to_date">You\'re up to date (%s)</string>
     <string name="update_available">Update available (%s)</string>
-    <string name="github_repository">Trellis on GitHub</string>
-    <string name="github_repo_url">https://github.com/ElrinSufian/trellis</string>
+    <string name="github_repository">Solstrellis on GitHub</string>
+    <string name="github_repo_url">https://github.com/ElrinSufian/solstrellis</string>
     <string name="report_issue">Report a problem</string>
-    <string name="report_issue_url">https://github.com/ElrinSufian/trellis/issues</string>
+    <string name="report_issue_url">https://github.com/ElrinSufian/solstrellis/issues</string>
     <string name="badge_zero_telemetry">No tracking</string>
-    <string name="disclaimer_warranty">Trellis comes as it is, with no warranty of any kind. Use it at your own risk.</string>
+    <string name="disclaimer_warranty">Solstrellis comes as it is, with no warranty of any kind. Use it at your own risk.</string>
     <string name="open_source_licenses">Open Source Licenses</string>
     <string name="license_noncommercial">Noncommercial</string>
     <string name="license_mpl">Mozilla Public License 2.0</string>

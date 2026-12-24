@@ -60,7 +60,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.FormatStyle
 
 /**
- * Everything downloaded in Trellis, newest first and grouped by day, the way a browser lists it:
+ * Everything downloaded in Solstrellis, newest first and grouped by day, the way a browser lists it:
  * filters by kind, a search, progress while a file comes in, and opening, sharing or deleting it.
  */
 class DownloadsActivity : CosmicActivity() {
@@ -264,7 +264,7 @@ class DownloadsActivity : CosmicActivity() {
 
     /**
      * Asks the download manager how running downloads are doing, settles the ones that ended, and
-     * marks as failed a file a page was writing when Trellis was closed.
+     * marks as failed a file a page was writing when Solstrellis was closed.
      */
     private suspend fun follow() {
         val running = all.filter { it.state == DownloadEntity.RUNNING }
@@ -326,7 +326,7 @@ class DownloadsActivity : CosmicActivity() {
         if (changed) show()
     }
 
-    /** Files deleted outside Trellis leave the list too, as they do from a browser's. */
+    /** Files deleted outside Solstrellis leave the list too, as they do from a browser's. */
     private suspend fun forgetMissing() = withContext(Dispatchers.IO) {
         val done = downloads.getAll().filter { it.state == DownloadEntity.DONE }
         val fromLinks = done.filter { it.systemId != DownloadEntity.NO_SYSTEM_ID }

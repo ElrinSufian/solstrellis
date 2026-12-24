@@ -8,7 +8,7 @@ import java.io.File
 import java.text.DecimalFormat
 
 /**
- * Manages Trellis storage & cache lifecycle:
+ * Manages Solstrellis storage & cache lifecycle:
  * - Tracks HTTP cache, code cache, external cache, and safe non-login WebView caches
  *   (Service Worker CacheStorage/ScriptCache, GPUCache/ShaderCache, blob_storage, Crash Reports)
  * - Strictly preserves persistent logins (Cookies, Local Storage, Session Storage, IndexedDB)

@@ -1,6 +1,6 @@
-Required Notice: Copyright (c) 2026 Elrin Sufian (https://github.com/ElrinSufian/trellis)
+Required Notice: Copyright (c) 2026 Elrin Sufian (https://github.com/ElrinSufian/solstrellis)
 
-These terms cover Trellis's own code. Third-party code included in Trellis, such as Brave's
+These terms cover Solstrellis's own code. Third-party code included in Solstrellis, such as Brave's
 adblock-rust (Mozilla Public License 2.0) and the AndroidX libraries (Apache License 2.0), stays
 under its own license; THIRD_PARTY_NOTICES.md lists it.
 

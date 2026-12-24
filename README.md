@@ -1,13 +1,15 @@
 <div align="center">
 
-# Trellis
+<img src="docs/logo.svg" width="120" alt="Solstrellis logo">
+
+# Solstrellis
 
 **Turn any website into its own Android app, with ad blocking, userscripts and background playback built in.**
 
-[![Download APK](https://img.shields.io/badge/Download%20APK-fdba3b?style=for-the-badge&logo=android&logoColor=black)](https://github.com/ElrinSufian/trellis/releases)
+[![Download APK](https://img.shields.io/badge/Download%20APK-fdba3b?style=for-the-badge&logo=android&logoColor=black)](https://github.com/ElrinSufian/solstrellis/releases)
 
-[![Release](https://img.shields.io/github/v/release/ElrinSufian/trellis?include_prereleases&label=release&color=fdba3b)](https://github.com/ElrinSufian/trellis/releases)
-[![Build](https://img.shields.io/github/actions/workflow/status/ElrinSufian/trellis/build-apk.yml?branch=main&label=build)](https://github.com/ElrinSufian/trellis/actions/workflows/build-apk.yml)
+[![Release](https://img.shields.io/github/v/release/ElrinSufian/solstrellis?include_prereleases&label=release&color=fdba3b)](https://github.com/ElrinSufian/solstrellis/releases)
+[![Build](https://img.shields.io/github/actions/workflow/status/ElrinSufian/solstrellis/build-apk.yml?branch=main&label=build)](https://github.com/ElrinSufian/solstrellis/actions/workflows/build-apk.yml)
 ![Android 8.0+](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)
 [![License](https://img.shields.io/badge/license-PolyForm%20Noncommercial%201.0.0-blue)](LICENSE)
 
@@ -15,36 +17,36 @@
 
 </div>
 
-Plenty of sites have no Android app, or have one you'd rather not install. Trellis gives such a site an icon, a window of its own in Recents and the whole screen to work with. You decide what each one may do: which gets your camera, which stays signed in to a second account, which needs your fingerprint to open.
+Plenty of sites have no Android app, or have one you'd rather not install. Solstrellis gives such a site an icon, a window of its own in Recents and the whole screen to work with. You decide what each one may do: which gets your camera, which stays signed in to a second account, which needs your fingerprint to open.
 
-It needs no Trellis account and has no ads or analytics.
+It needs no Solstrellis account and has no ads or analytics.
 
 > [!IMPORTANT]
-> Trellis is in **beta**. Expect rough edges, and please [report what breaks](https://github.com/ElrinSufian/trellis/issues).
+> Solstrellis used to be called **Trellis**. It's the same app, and it's in **beta**. Expect rough edges, and please [report what breaks](https://github.com/ElrinSufian/solstrellis/issues).
 
 ## Install
 
-Trellis runs on **Android 8.0 or newer**, on arm64, 32-bit ARM and x86_64 devices.
+Solstrellis runs on **Android 8.0 or newer**, on arm64, 32-bit ARM and x86_64 devices.
 
-1. Open [Releases](https://github.com/ElrinSufian/trellis/releases) and download `Trellis-app-release-beta.apk` from the newest one.
+1. Open [Releases](https://github.com/ElrinSufian/solstrellis/releases) and download `Solstrellis-app-release-beta.apk` from the newest one.
 2. Open the file. If Android blocks it, allow installs from the app you downloaded it with.
-3. Start Trellis. A short tour points out the main buttons.
+3. Start Solstrellis. A short tour points out the main buttons.
 
-**Updates.** Trellis looks for a new version up to twice a day, shows you what changed, and can download it and hand it to Android's installer. You can skip a version, or check yourself under **Settings > About**. Releases are all signed with the same key, so each installs over the last and keeps your data.
+**Updates.** Solstrellis looks for a new version up to twice a day, shows you what changed, and can download it and hand it to Android's installer. You can skip a version, or check yourself under **Settings > About**. Releases are all signed with the same key, so each installs over the last and keeps your data.
 
-**Obtainium.** Add `https://github.com/ElrinSufian/trellis` as a source and turn on pre-releases.
+**Obtainium.** Add `https://github.com/ElrinSufian/solstrellis` as a source and turn on pre-releases.
 
 ## First steps
 
 | To do this | Go here |
 | --- | --- |
-| Add a site | Tap **+** and enter its address. You can also share a link to Trellis from another app |
+| Add a site | Tap **+** and enter its address. You can also share a link to Solstrellis from another app |
 | Change one app | Hold its icon, then **Web App Settings** |
 | Change every app at once | **Settings > Default app settings** |
 | Reach tools while in an app | Tap the small ball at the edge of the screen |
 | Turn on ad blocking | **Settings > Ad blocking** |
 | Put an app on your home screen | Hold its icon, then **Add to home screen** |
-| Add the folder widget | Hold your home screen, open **Widgets** and find **Trellis** |
+| Add the folder widget | Hold your home screen, open **Widgets** and find **Solstrellis** |
 
 ## Features
 
@@ -73,7 +75,7 @@ Clearing one app's data signs you out of its site and leaves the other apps sign
 
 ### App lock
 
-- Protect all of Trellis, or only the apps you pick, with your fingerprint, face or screen lock.
+- Protect all of Solstrellis, or only the apps you pick, with your fingerprint, face or screen lock.
 - Lock again at once, or after 1, 5 or 15 minutes away.
 - Locked screens can be blanked in Recents, which also blocks screenshots of them.
 
@@ -126,8 +128,8 @@ Supported metadata and functions are in the [reference](#userscript-reference).
 
 ### Desktop sites and blocked sites
 
-- Trellis can ask any site for its desktop version.
-- Some Cloudflare checks keep coming back in desktop mode. When one returns three times within two minutes, Trellis offers the mobile version in a desktop-width layout. You can also set it to always or never do that.
+- Solstrellis can ask any site for its desktop version.
+- Some Cloudflare checks keep coming back in desktop mode. When one returns three times within two minutes, Solstrellis offers the mobile version in a desktop-width layout. You can also set it to always or never do that.
 - Some sites refuse to run inside other apps. Those can open in Chrome, Brave or Microsoft Edge instead, once or every time.
 
 ### Shelf and home screen
@@ -186,9 +188,9 @@ Supported metadata and functions are in the [reference](#userscript-reference).
 
 ## Privacy and permissions
 
-Trellis has no server of its own and collects nothing. Your shelf, history, sign-ins and usage figures stay on your phone. Android's cloud backup and phone transfer skip your sign-ins and the app's database.
+Solstrellis has no server of its own and collects nothing. Your shelf, history, sign-ins and usage figures stay on your phone. Android's cloud backup and phone transfer skip your sign-ins and the app's database.
 
-Apart from the pages you open, Trellis connects to:
+Apart from the pages you open, Solstrellis connects to:
 
 | Address | Reason | When |
 | --- | --- | --- |
@@ -207,8 +209,8 @@ The sites you visit can still see your visit, as in any browser.
 | Internet, network state | Loading pages |
 | Notifications | Media controls and site notifications |
 | Foreground service, media playback | Playing after you leave an app |
-| Install packages | Installing Trellis updates |
-| Camera, microphone, audio settings, location | Sites you allow. Each also has a switch in Trellis |
+| Install packages | Installing Solstrellis updates |
+| Camera, microphone, audio settings, location | Sites you allow. Each also has a switch in Solstrellis |
 | Write to storage | Downloads, on Android 9 and older only |
 
 ## Building
@@ -216,8 +218,8 @@ The sites you visit can still see your visit, as in any browser.
 You need JDK 17, the Android SDK with API 35 and an NDK, plus Rust with [cargo-ndk](https://github.com/bbqsrc/cargo-ndk).
 
 ```bash
-git clone https://github.com/ElrinSufian/trellis.git
-cd trellis
+git clone https://github.com/ElrinSufian/solstrellis.git
+cd solstrellis
 rustup target add aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
 
 # The ad blocking engine
@@ -235,11 +237,11 @@ The app is written in Kotlin with Android Views, Room and AndroidX WebKit. The f
 
 ## Contributing
 
-Bug reports and ideas go in [Issues](https://github.com/ElrinSufian/trellis/issues). For a bug, please include your phone, its Android version, the Trellis version and the site. The [changelog](CHANGELOG.md) lists what each release brought.
+Bug reports and ideas go in [Issues](https://github.com/ElrinSufian/solstrellis/issues). For a bug, please include your phone, its Android version, the Solstrellis version and the site. The [changelog](CHANGELOG.md) lists what each release brought.
 
 ## Licensing
 
-### Trellis
+### Solstrellis
 
 Copyright (c) 2026 Elrin Sufian.
 
@@ -251,11 +253,11 @@ The source is public under the [PolyForm Noncommercial License 1.0.0](LICENSE). 
 | Read it, change it and build on it for those purposes | Remove the license or the `Required Notice` line |
 | Share copies, changed or not, with the license and notice included | Pass it on under other terms |
 
-This is a summary. The [LICENSE](LICENSE) file is what applies. Trellis comes as it is, without any warranty.
+This is a summary. The [LICENSE](LICENSE) file is what applies. Solstrellis comes as it is, without any warranty.
 
 ### Name and icon
 
-The license covers the code. The Trellis name and icon stand for this project, so please publish a modified version under another name, icon and `applicationId`. For a build you keep to yourself, there's no need.
+The license covers the code. The Solstrellis name and icon stand for this project, so please publish a modified version under another name, icon and `applicationId`. For a build you keep to yourself, there's no need.
 
 ### Libraries in the app
 
@@ -275,7 +277,7 @@ adblock-rust is used unmodified. Its source is at the link above and on [crates.
 
 ### Block lists and helper scripts
 
-These are **not part of Trellis**, neither in this repository nor in the APK. If you turn the shield on, your phone downloads them from their publishers, and their terms apply.
+These are **not part of Solstrellis**, neither in this repository nor in the APK. If you turn the shield on, your phone downloads them from their publishers, and their terms apply.
 
 | Source | Publisher |
 | --- | --- |
@@ -285,4 +287,4 @@ These are **not part of Trellis**, neither in this repository nor in the APK. If
 | [Mobile ads filter](https://github.com/AdguardTeam/AdguardFilters) | AdGuard |
 | [adblock-resources](https://github.com/brave/adblock-resources) | Brave Software, under MPL 2.0 |
 
-Trellis isn't affiliated with any of these projects, or with the websites you open in it. Product names belong to their owners.
+Solstrellis isn't affiliated with any of these projects, or with the websites you open in it. Product names belong to their owners.

@@ -10,7 +10,7 @@ import dev.sufian.trellis.engine.CustomTabLauncher
 import dev.sufian.trellis.ui.theme.CosmicActivity
 
 /**
- * Gatekeeper activity for locked launches that leave Trellis's own WebView (such as Custom Tab
+ * Gatekeeper activity for locked launches that leave Solstrellis's own WebView (such as Custom Tab
  * launches from the shelf or home-screen folder widget).
  */
 class AppLockActivity : CosmicActivity() {

@@ -1,4 +1,4 @@
-# Trellis ProGuard rules
+# Solstrellis ProGuard rules
 
 # Keep Room annotations & implementations
 -keep class * extends androidx.room.RoomDatabase

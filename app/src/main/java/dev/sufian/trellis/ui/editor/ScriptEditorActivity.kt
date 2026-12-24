@@ -320,7 +320,7 @@ class ScriptEditorActivity : CosmicActivity() {
         }
         AlertDialog.Builder(this)
             .setTitle("Delete Userscript")
-            .setMessage("Delete this script and its stored values from Trellis?")
+            .setMessage("Delete this script and its stored values from Solstrellis?")
             .setPositiveButton("Delete") { _, _ ->
                 lifecycleScope.launch {
                     ScriptInstaller.delete(this@ScriptEditorActivity, scriptRepository, id)

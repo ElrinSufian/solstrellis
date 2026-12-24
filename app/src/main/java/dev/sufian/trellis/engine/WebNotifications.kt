@@ -76,7 +76,7 @@ class WebNotifications private constructor(
         if (now - lastPostedAt < MIN_INTERVAL_MS) return
         lastPostedAt = now
 
-        val cleanTitle = title.orEmpty().trim().take(MAX_TITLE).ifEmpty { appNameProvider().ifEmpty { "Trellis" } }
+        val cleanTitle = title.orEmpty().trim().take(MAX_TITLE).ifEmpty { appNameProvider().ifEmpty { "Solstrellis" } }
         val cleanBody = body.orEmpty().trim().take(MAX_BODY)
         val cleanTag = tag.orEmpty().trim().take(64).ifEmpty { null }
         val notifId = cleanTag?.hashCode() ?: nextId.incrementAndGet()
@@ -137,7 +137,7 @@ class WebNotifications private constructor(
                 "Web app notifications",
                 NotificationManager.IMPORTANCE_DEFAULT
             ).apply {
-                description = "Notifications sent by open web apps in Trellis"
+                description = "Notifications sent by open web apps in Solstrellis"
             }
             manager.createNotificationChannel(channel)
         }

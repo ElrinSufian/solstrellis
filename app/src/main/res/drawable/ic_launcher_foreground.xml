@@ -1,25 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The Trellis mark: two leaning blocks that make a T. Also the themed icon, which only uses its shape -->
+<!-- The Solstrellis mark: a sharp S whose top bar is also the T's, with a blade for the T's stem. Also the themed icon, which only uses its shape -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
     <path
-        android:pathData="M44.85,37.08L72.21,37.08C74.80,37.08 76.33,39.18 75.64,41.76L74.10,47.52C73.40,50.10 70.75,52.20 68.16,52.20L40.80,52.20C38.22,52.20 36.68,50.10 37.38,47.52L38.92,41.76C39.61,39.18 42.27,37.08 44.85,37.08Z"
-        android:fillColor="#FFFFFF" />
-    <path android:pathData="M50.47,55.08L56.95,55.08C59.54,55.08 61.07,57.18 60.38,59.76L58.64,66.24C57.95,68.82 55.29,70.92 52.71,70.92L46.23,70.92C43.64,70.92 42.11,68.82 42.80,66.24L44.54,59.76C45.23,57.18 47.89,55.08 50.47,55.08Z">
-        <aapt:attr name="android:fillColor">
-            <gradient
-                android:startX="45.79"
-                android:startY="55.08"
-                android:endX="57.39"
-                android:endY="70.92"
-                android:type="linear">
-                <item android:color="#FFFDBA3B" android:offset="0" />
-                <item android:color="#FFF97316" android:offset="1" />
-            </gradient>
-        </aapt:attr>
-    </path>
+        android:fillColor="#FFFFFF"
+        android:pathData="M81.71,36.41L44.99,36.41L41.11,39.46L37.83,51.70L40.07,54.77L47.72,54.77L46.29,60.12L34.05,60.12L26.29,66.24L47.71,66.24L51.59,63.18L54.66,51.70L52.42,48.64L44.77,48.64L46.41,42.52L73.95,42.52Z" />
+    <path
+        android:fillColor="#FDBA3B"
+        android:pathData="M62.63,44.82L68.75,44.82L64.03,62.42L55.45,71.59Z" />
 </vector>

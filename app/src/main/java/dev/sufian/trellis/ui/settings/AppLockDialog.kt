@@ -43,8 +43,8 @@ object AppLockDialog {
 
         var ignoreGlobalChange = false
         addSwitchRow(
-            "Lock Trellis",
-            "Require biometrics or device PIN to open Trellis and all web apps.",
+            "Lock Solstrellis",
+            "Require biometrics or device PIN to open Solstrellis and all web apps.",
             AppLock.isGlobalEnabled(activity)
         ) { sw, checked ->
             if (ignoreGlobalChange) return@addSwitchRow
