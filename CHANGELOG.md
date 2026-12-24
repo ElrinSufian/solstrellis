@@ -2,6 +2,17 @@
 
 Every Solstrellis release and what it brought, newest first. The app was called Trellis up to 1.0.0-beta. Versions are numbered major.minor.patch, and `-beta` marks one that is still being tested.
 
+## [Unreleased]
+
+> **Coming from 1.0.1-beta or older?** This version has a new app ID, so Android installs it next to the old Solstrellis instead of over it. Back up your apps in the old one's Settings, install this version, restore the backup in it, then uninstall the old one. You'll need to sign in to your sites again, and set up app locks, categories, dark mode, custom CSS and extra domains again. This happens only once.
+
+### Changed
+- **New app ID**: Sites that refused Solstrellis by its old ID can open again.
+
+### Fixed
+- **Ads in YouTube videos**: Ads came back after Android closed Solstrellis in the background and you opened it again, and stayed until you reloaded the page. The same could happen right after turning ad blocking on, or when an app opened before the block lists were ready.
+- If the ad blocker's scripts fail to download, Solstrellis tries again after 15 minutes instead of 6 hours.
+
 ## [1.0.1-beta] - 2026-12-24
 
 ### Changed
