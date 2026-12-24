@@ -25,6 +25,8 @@ class TrellisApplication : Application() {
     override fun onCreate() {
         super.onCreate()
         dev.sufian.trellis.ui.theme.CosmicAccent.load(this)
+        // Kept by versions that opened a closed app on its last page
+        deleteSharedPreferences("trellis_last_page")
         // Safe cold-start cache maintenance runs before any WebView opens Chromium SimpleCache FDs
         val autoPurge = getSharedPreferences(SettingsActivity.PREFS_NAME, Context.MODE_PRIVATE)
             .getBoolean(SettingsActivity.KEY_AUTO_PURGE, true)
