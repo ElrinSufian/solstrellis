@@ -52,7 +52,7 @@ Solstrellis runs on **Android 8.0 or newer**, on arm64, 32-bit ARM and x86_64 de
 
 ### Web apps
 
-- **A window each.** Every app has its own entry in Recents and picks up on the page where you left it.
+- **A window each.** Every app has its own entry in Recents. Leave it and your page is still there when you come back; close it and it starts fresh.
 - **Set up from the site.** Name, icon, colors and start page are read from the site's web manifest when it has one. You can type another name or upload your own icon.
 - **Separate logins.** Apps normally share sign-ins with each other and the browser. Give one a login of its own to use a second account on the same site.
 - **Extra domains.** List other addresses that should stay inside an app, such as a company sign-in page. Other outside links open in a small in-app browser.
