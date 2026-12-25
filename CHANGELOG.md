@@ -2,7 +2,9 @@
 
 Every Solstrellis release and what it brought, newest first. The app was called Trellis up to 1.0.0-beta. Versions are numbered major.minor.patch. Those marked `-beta` came out while the app was still in beta.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-26
+
+> **Installed Solstrellis before 25 December?** Export a backup in Settings, uninstall the app, then install this version and import the backup. Android won't update it directly, because the app is signed with a new key.
 
 ### Added
 - **Skip parts of YouTube videos**: Jumps over sponsors, intros, subscribe reminders and the parts of music videos without music, as marked by viewers on SponsorBlock. It's off until you pick what to skip in the YouTube app's settings, and you can undo any skip.
