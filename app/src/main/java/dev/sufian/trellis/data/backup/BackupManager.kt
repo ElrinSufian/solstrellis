@@ -7,6 +7,9 @@ import androidx.room.withTransaction
 import com.google.gson.Gson
 import com.google.gson.JsonParser
 import com.google.gson.annotations.SerializedName
+import dev.sufian.trellis.ui.browser.Bookmark
+import dev.sufian.trellis.ui.browser.BrowserPrefs
+import dev.sufian.trellis.ui.browser.SearchEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import dev.sufian.trellis.data.db.AppDatabase
@@ -19,7 +22,9 @@ import dev.sufian.trellis.engine.AppIcons
 import dev.sufian.trellis.engine.AppProfiles
 import dev.sufian.trellis.engine.CustomTabLauncher
 import dev.sufian.trellis.engine.ShieldSites
+import dev.sufian.trellis.engine.SponsorBlock
 import dev.sufian.trellis.engine.UserRules
+import dev.sufian.trellis.engine.YouTubeLook
 import dev.sufian.trellis.engine.userscript.ScriptInstaller
 import java.io.File
 import java.io.IOException
@@ -48,7 +53,9 @@ class BackupManager(private val context: Context) {
         @SerializedName("shieldOffSites") val shieldOffSites: List<String>? = null,
         @SerializedName("customTabBrowser") val customTabBrowser: String? = null,
         @SerializedName("customTabApps") val customTabApps: List<String>? = null,
-        @SerializedName("ownLoginApps") val ownLoginApps: List<String>? = null
+        @SerializedName("ownLoginApps") val ownLoginApps: List<String>? = null,
+        @SerializedName("bookmarks") val bookmarks: List<Bookmark?>? = null,
+        @SerializedName("searchEngine") val searchEngine: String? = null
     )
 
     data class Summary(val apps: Int, val scripts: Int)
@@ -79,7 +86,9 @@ class BackupManager(private val context: Context) {
             shieldOffSites = ShieldSites.allOff(context).sorted(),
             customTabBrowser = CustomTabLauncher.preferredBrowser(context).id,
             customTabApps = CustomTabLauncher.allCustomTabApps(context).sorted(),
-            ownLoginApps = AppProfiles.allOwnLogin(context).sorted()
+            ownLoginApps = AppProfiles.allOwnLogin(context).sorted(),
+            bookmarks = BrowserPrefs.bookmarks(context).value,
+            searchEngine = BrowserPrefs.searchEngine(context).id
         )
         val stream = context.contentResolver.openOutputStream(target) ?: throw IOException("Couldn't open that file")
         stream.bufferedWriter().use { gson.toJson(backup, it) }
@@ -92,25 +101,13 @@ class BackupManager(private val context: Context) {
         // Checked on the raw JSON, since a parsed file without this field would get the default value
         val backup = try {
             val json = stream.bufferedReader().use { JsonParser.parseReader(it) }.asJsonObject
-            when (json.get("format")?.asString) {
-                FORMAT -> gson.fromJson(json, BackupFile::class.java)
-                OLD_FORMAT -> fromOldName(gson.fromJson(json, BackupFile::class.java))
-                else -> throw IOException("Not a backup")
-            }
+            asOwn(gson.fromJson(json, BackupFile::class.java), json.get("format")?.asString) ?: throw IOException("Not a backup")
         } catch (e: Exception) {
             throw IOException("That isn't a Solstrellis backup")
         }
         if (backup.version > VERSION) throw IOException("That backup is from a newer version of Solstrellis")
         backup
     }
-
-    /** Backups under another name differ only in the names they go by. */
-    private fun fromOldName(backup: BackupFile) = backup.copy(
-        format = FORMAT,
-        settings = backup.settings.mapKeys { (name, _) ->
-            if (name.startsWith(OLD_PREFIX)) PREFIX + name.removePrefix(OLD_PREFIX) else name
-        }
-    )
 
     /** Adds to what is already here; items with the same id are replaced. */
     suspend fun restore(backup: BackupFile): Summary = withContext(Dispatchers.IO) {
@@ -162,20 +159,35 @@ class BackupManager(private val context: Context) {
         backup.ownLoginApps?.filter { SAFE_NAME.matches(it) }?.let {
             AppProfiles.restoreOwnLogin(context, it)
         }
+        backup.bookmarks?.let { BrowserPrefs.restoreBookmarks(context, it) }
+        backup.searchEngine?.let { BrowserPrefs.setSearchEngine(context, SearchEngine.of(it)) }
         Summary(restored.size, scripts.size)
     }
 
     private fun encode(file: File) = Base64.encodeToString(file.readBytes(), Base64.NO_WRAP)
     private fun decode(text: String) = Base64.decode(text, Base64.NO_WRAP)
 
-    private companion object {
-        const val FORMAT = "trellis-backup"
-        const val PREFIX = "trellis_"
-        const val OLD_FORMAT = "other-backup"
-        const val OLD_PREFIX = "other_"
-        const val VERSION = 2
-        val SAFE_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*$")
-        val WEB_ADDRESS = Regex("^https?://", RegexOption.IGNORE_CASE)
-        val SETTINGS_FILES = listOf("trellis_global_prefs", "trellis_web_defaults", "trellis_cosmic", "trellis_text_zoom", "trellis_shelf", "trellis_page_zoom")
+    companion object {
+        private const val PREFIX = "trellis_"
+        private const val FORMAT = "trellis-backup"
+        private const val VERSION = 2
+        private val ANY_FORMAT = Regex("^([a-z]+)-backup$")
+        private val SAFE_NAME = Regex("^[A-Za-z0-9][A-Za-z0-9._-]*$")
+        private val WEB_ADDRESS = Regex("^https?://", RegexOption.IGNORE_CASE)
+        private val SETTINGS_FILES = listOf("trellis_global_prefs", "trellis_web_defaults", "trellis_cosmic", "trellis_text_zoom", "trellis_shelf", "trellis_page_zoom", SponsorBlock.PREFS_NAME, YouTubeLook.PREFS_NAME)
+
+        /**
+         * [backup] under this app's own names, or null when [format] isn't a backup's. Other apps with the
+         * same kind of backup put their name in front of the format and of each settings file.
+         */
+        internal fun asOwn(backup: BackupFile, format: String?): BackupFile? {
+            val name = ANY_FORMAT.matchEntire(format.orEmpty())?.groupValues?.get(1) ?: return null
+            return backup.copy(
+                format = FORMAT,
+                settings = backup.settings.mapKeys { (file, _) ->
+                    if (file.startsWith("${name}_")) PREFIX + file.removePrefix("${name}_") else file
+                }
+            )
+        }
     }
 }

@@ -5,8 +5,14 @@ import android.app.Activity
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import dev.sufian.trellis.data.db.entity.WebAppEntity
+import dev.sufian.trellis.data.repository.WebAppRepository
+import dev.sufian.trellis.engine.AppIcons
 import dev.sufian.trellis.engine.AppLock
+import dev.sufian.trellis.engine.AppProfiles
 import dev.sufian.trellis.engine.CustomTabLauncher
 import dev.sufian.trellis.engine.ManifestInstall
 import dev.sufian.trellis.ui.browser.QuickBrowserActivity
@@ -101,8 +107,23 @@ object AppTasks {
         CustomTabLauncher.forgetApp(context, appId)
         dev.sufian.trellis.engine.AppStyling.clear(context, appId)
         dev.sufian.trellis.engine.AppDomains.clear(context, appId)
+        dev.sufian.trellis.engine.YouTubeModes.clear(context, appId)
+        dev.sufian.trellis.engine.SponsorBlock.clear(context, appId)
+        dev.sufian.trellis.engine.YouTubeLook.clear(context, appId)
         dev.sufian.trellis.ui.shelf.ShelfCategories.clear(context, appId)
         AppLock.clearApp(context, appId)
+    }
+
+    /** Takes an app off the shelf with everything kept for it. It may be the very app this was asked from. */
+    suspend fun remove(context: Context, repository: WebAppRepository, app: WebAppEntity) {
+        val appContext = context.applicationContext
+        withContext(NonCancellable) {
+            close(appContext, app.id)
+            repository.deleteWebAppById(app.id)
+            AppIcons.delete(appContext, app.id)
+            AppProfiles.delete(appContext, app.id)
+        }
+        Toast.makeText(appContext, "Removed ${app.name} from Shelf", Toast.LENGTH_SHORT).show()
     }
 
     /** Closes its open page, and it opens next time at its start page. */

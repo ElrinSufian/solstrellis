@@ -3,6 +3,7 @@ package dev.sufian.trellis.ui.about
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.os.SystemClock
 import android.view.View
 import android.widget.TextView
 import android.widget.Toast
@@ -12,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.launch
 import dev.sufian.trellis.BuildConfig
 import dev.sufian.trellis.R
+import dev.sufian.trellis.engine.YouTubeModes
 import dev.sufian.trellis.ui.browser.ExternalLinks
 import dev.sufian.trellis.databinding.ActivityAboutBinding
 import dev.sufian.trellis.ui.theme.CosmicActivity
@@ -21,6 +23,8 @@ import dev.sufian.trellis.ui.theme.applyHeader
 class AboutActivity : CosmicActivity() {
 
     private lateinit var binding: ActivityAboutBinding
+    private var versionTaps = 0
+    private var lastVersionTap = 0L
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -56,6 +60,8 @@ class AboutActivity : CosmicActivity() {
             finish()
         }
 
+        binding.aboutTvVersionBadge.setOnClickListener { onVersionTapped() }
+
         binding.aboutBtnCheckUpdates.setOnClickListener {
             checkForUpdates()
         }
@@ -82,6 +88,16 @@ class AboutActivity : CosmicActivity() {
         binding.aboutLicenseApacheHeader.setOnClickListener {
             toggleAccordion(binding.aboutLicenseApacheBody, binding.aboutLicenseApacheIcon)
         }
+    }
+
+    private fun onVersionTapped() {
+        val now = SystemClock.elapsedRealtime()
+        versionTaps = if (now - lastVersionTap > VERSION_TAP_GAP_MS) 1 else versionTaps + 1
+        lastVersionTap = now
+        val found = YouTubeModes.foundBy(versionTaps) ?: return
+        YouTubeModes.setFound(this, found)
+        val name = if (found == YouTubeModes.Mode.MUSIC) "YouTube Music" else "Sound only"
+        Toast.makeText(this, "$name is now in your YouTube app's settings", Toast.LENGTH_SHORT).show()
     }
 
     private fun toggleAccordion(body: TextView, icon: TextView) {
@@ -120,5 +136,9 @@ class AboutActivity : CosmicActivity() {
 
     private fun dpToPx(dp: Int): Int {
         return (dp * resources.displayMetrics.density).toInt()
+    }
+
+    private companion object {
+        const val VERSION_TAP_GAP_MS = 1000L
     }
 }

@@ -121,6 +121,13 @@ Supported metadata and functions are in the [reference](#userscript-reference).
 - Previous and next change track on sites with a playlist. Elsewhere they skip 10 seconds.
 - Playback gives way to calls and other media apps, and pauses when headphones are unplugged.
 
+### YouTube extras
+
+Both are off at first. Turn them on in a YouTube app's own settings.
+
+- **Skip parts of videos** jumps over sponsors, intros, subscribe reminders and the parts of music videos without music. Viewers mark these on [SponsorBlock](https://sponsor.ajay.app). You pick which kinds to skip, and can undo any skip.
+- **App-like YouTube** opens videos over the page you were on. A swipe down or back turns one into a small player that plays on while you browse, and turning the phone fills the screen. It also removes the buttons and popups for YouTube's own app, stops taps from flashing or selecting text, and starts videos at a quality you set, up to 4K.
+
 ### Downloads
 
 - One list for all apps and the browser, grouped by day, with search and filters for videos, images, audio, PDFs and other files.
@@ -137,7 +144,7 @@ Supported metadata and functions are in the [reference](#userscript-reference).
 
 ### Shelf and home screen
 
-- Icons, grid or list view, with search.
+- Icons, grid or list view, picked under Customize, with search.
 - Sort by last used, name or date added, or drag apps into your own order.
 - Categories, such as Social or Work, to filter the shelf.
 - Home screen shortcuts for single apps.
@@ -203,7 +210,8 @@ Apart from the pages you open, Solstrellis connects to:
 | Sites you add | Icon and web manifest | When you add them |
 | Addresses named by your userscripts | Script updates, libraries and resources | If you use scripts |
 | Wherever a page keeps its cover art | Picture for the media notification | During playback |
-| Google Search | Searches | When you type words in the address bar |
+| SponsorBlock | Parts to skip in YouTube videos. It's sent the first four characters of a code made from the video's ID, which many videos share, and never the ID | With Skip parts of videos on |
+| Google Search, or the search engine you pick | Searches | When you type words in the address bar, or while you type them if you turn on search suggestions |
 
 The sites you visit can still see your visit, as in any browser.
 
@@ -289,5 +297,7 @@ These are **not part of Solstrellis**, neither in this repository nor in the APK
 | [Ad server list](https://pgl.yoyo.org/adservers/) | Peter Lowe |
 | [Mobile ads filter](https://github.com/AdguardTeam/AdguardFilters) | AdGuard |
 | [adblock-resources](https://github.com/brave/adblock-resources) | Brave Software, under MPL 2.0 |
+
+The parts to skip in YouTube videos come from [SponsorBlock](https://sponsor.ajay.app) and the viewers who mark them, under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). They're looked up only if you turn that on.
 
 Solstrellis isn't affiliated with any of these projects, or with the websites you open in it. Product names belong to their owners.
