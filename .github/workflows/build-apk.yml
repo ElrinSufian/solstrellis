@@ -96,10 +96,6 @@ jobs:
             exit 1
           fi
           cp app/build/outputs/apk/release/app-release.apk Solstrellis-app-release.apk
-          # The same APK under the names earlier versions look for when they update: Solstrellis 1.0.1-beta,
-          # then Trellis 1.0.0-beta and older
-          cp app/build/outputs/apk/release/app-release.apk Solstrellis-app-release-beta.apk
-          cp app/build/outputs/apk/release/app-release.apk Trellis-app-release-beta.apk
 
       # The release page: the changelog's section for the version, under a title like "Solstrellis v1.0.2"
       - name: Release Title and Notes
@@ -124,10 +120,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           name: ${{ steps.notes.outputs.title }}
-          files: |
-            Solstrellis-app-release.apk
-            Solstrellis-app-release-beta.apk
-            Trellis-app-release-beta.apk
+          files: Solstrellis-app-release.apk
           fail_on_unmatched_files: true
           body_path: release-notes.md
           draft: false
