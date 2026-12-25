@@ -25,6 +25,7 @@ Every Solstrellis release and what it brought, newest first. The app was called 
 - **New browser menus**: Icons throughout, and back, forward, bookmark, share and reload in a row at the top. Hold a link or picture to open it in an incognito tab, share it, or copy the picture's address.
 - **History by day**: The browser's history is split up by day and can be searched.
 - **Menu on pages opened from a link in an app**: Find in page, desktop site, share and copy link.
+- **Backup files say Solstrellis inside**: Your older backups can still be imported.
 
 ### Fixed
 - **App closing by itself when you left it**: A site with a lot of data in its page history could take the whole app down, sound included, as soon as you switched away or turned off the screen.

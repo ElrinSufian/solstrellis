@@ -39,9 +39,21 @@ class BackupAndShieldTest {
 
         val own = BackupManager.asOwn(backup, "other-backup")!!
         assertEquals(setOf("trellis_text_zoom", "unrelated"), own.settings.keys)
-        assertEquals("trellis-backup", own.format)
+        assertEquals("solstrellis-backup", own.format)
 
         assertNull(BackupManager.asOwn(backup, null))
         assertNull(BackupManager.asOwn(backup, "something else"))
+    }
+
+    @Test
+    fun backupsGoByTheAppsNameAndOlderOnesStillOpen() {
+        assertEquals("solstrellis_shelf", BackupManager.nameInBackup("trellis_shelf"))
+
+        val values = mapOf("view" to 1)
+        val now = BackupManager.BackupFile(settings = mapOf("solstrellis_shelf" to values))
+        val before = BackupManager.BackupFile(settings = mapOf("trellis_shelf" to values))
+        assertEquals("solstrellis-backup", now.format)
+        assertEquals(mapOf("trellis_shelf" to values), BackupManager.asOwn(now, "solstrellis-backup")!!.settings)
+        assertEquals(mapOf("trellis_shelf" to values), BackupManager.asOwn(before, "trellis-backup")!!.settings)
     }
 }
